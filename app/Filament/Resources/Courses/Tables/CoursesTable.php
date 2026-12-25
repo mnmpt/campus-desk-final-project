@@ -31,6 +31,13 @@ class CoursesTable
                     ->date()
                     ->sortable(),
                 TextColumn::make('status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'active' => 'success',
+                        'upcoming' => 'warning',
+                        'completed' => 'info',
+                        default => 'gray',
+                    })
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()

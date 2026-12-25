@@ -25,6 +25,13 @@ class EnrollmentsTable
                     ->date()
                     ->sortable(),
                 TextColumn::make('status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'enrolled' => 'info',
+                        'completed' => 'success',
+                        'dropped' => 'danger',
+                        default => 'gray',
+                    })
                     ->searchable(),
                 TextColumn::make('final_grade')
                     ->numeric()
