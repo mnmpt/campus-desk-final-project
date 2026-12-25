@@ -42,6 +42,7 @@ class AdminPanelProvider extends PanelProvider
             ->darkModeBrandLogo($makeBrandLogo('images/campusdesk-mark-dark.png'))
             ->favicon(asset('images/campusdesk-favicon.png'))
             ->login(Login::class)
+            ->registration()
             ->colors([
                 'danger' => Color::Rose,
                 'gray' => Color::Slate,
